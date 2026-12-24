@@ -48,10 +48,27 @@ jobs:
           CONFIG_PACKAGE_xray-core=y
           CONFIG_PACKAGE_chinadns-ng=y
           CONFIG_PACKAGE_dns2socks=y
+
+          # Base USB & Network Modules
+          CONFIG_PACKAGE_kmod-usb-core=y
+          CONFIG_PACKAGE_kmod-usb2=y
           CONFIG_PACKAGE_kmod-usb3=y
+          CONFIG_PACKAGE_kmod-usb-net=y
+          CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
+          CONFIG_PACKAGE_kmod-usb-net-qmi-wwan=y
+          CONFIG_PACKAGE_usbutils=y
+
+          # Android Tethering (Covers older RNDIS + modern NCM/EEM phones)
           CONFIG_PACKAGE_kmod-usb-net-rndis=y
           CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
-          CONFIG_PACKAGE_kmod-usb-net-qmi-wwan=y
+          CONFIG_PACKAGE_kmod-usb-net-huawei-cdc-ncm=y
+          CONFIG_PACKAGE_kmod-usb-net-cdc-eem=y
+
+          # Apple iPhone (iOS) Tethering
+          CONFIG_PACKAGE_kmod-usb-net-ipheth=y
+          CONFIG_PACKAGE_usbmuxd=y
+          CONFIG_PACKAGE_libimobiledevice=y
+          CONFIG_PACKAGE_libimobiledevice-utils=y
           EOF
           make defconfig
 
@@ -68,23 +85,3 @@ jobs:
         with:
           name: Netcore-N30-Pro-ImmortalWrt-PassWall
           path: immortalwrt/bin/targets/mediatek/filogic/*netcore_n30-pro*
-
-# Base USB & Network Modules
-CONFIG_PACKAGE_kmod-usb-core=y
-CONFIG_PACKAGE_kmod-usb2=y
-CONFIG_PACKAGE_kmod-usb3=y
-CONFIG_PACKAGE_kmod-usb-net=y
-CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
-CONFIG_PACKAGE_usbutils=y
-
-# Android Tethering (Covers older RNDIS + modern NCM/EEM phones)
-CONFIG_PACKAGE_kmod-usb-net-rndis=y
-CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
-CONFIG_PACKAGE_kmod-usb-net-huawei-cdc-ncm=y
-CONFIG_PACKAGE_kmod-usb-net-cdc-eem=y
-
-# Apple iPhone (iOS) Tethering
-CONFIG_PACKAGE_kmod-usb-net-ipheth=y
-CONFIG_PACKAGE_usbmuxd=y
-CONFIG_PACKAGE_libimobiledevice=y
-CONFIG_PACKAGE_libimobiledevice-utils=y
