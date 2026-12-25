@@ -17,15 +17,17 @@ jobs:
             gcc-multilib g++-multilib gettext git libncurses-dev libssl-dev \
             python3-distutils rsync unzip zlib1g-dev file wget
 
-      - name: Clone ImmortalWrt and Netcore N30 Pro patch
-        run: |
-          git clone -b openwrt-24.10 --single-branch https://github.com/immortalwrt/immortalwrt.git immortalwrt
-          git clone https://github.com/liuyi-htu/Netcore-N30-Pro-patch-for-OpenWrt.git patch-repo
-
       - name: Apply N30 Pro DTS & Hardware Patch
         working-directory: immortalwrt
         run: |
           bash ../patch-repo/scripts/apply-netcore-n30pro.sh ../patch-repo
+          DTS_FILE=$(find target/linux/mediatek -name "mt7981b-netcore-n30-pro.dts" | head -n 1)
+          DTSI_FILE=$(find target/linux/mediatek -name "mt7981b.dtsi" | head -n 1)
+          if [ -n "$DTS_FILE" ] && [ -n "$DTSI_FILE" ]; then
+            if [ "$(dirname "$DTS_FILE")" != "$(dirname "$DTSI_FILE")" ]; then
+              sed -i 's|#include "mt7981b.dtsi"|#include "../mt7981b.dtsi"|g' "$DTS_FILE"
+            fi
+          fi
 
       - name: Update and install feeds
         working-directory: immortalwrt
