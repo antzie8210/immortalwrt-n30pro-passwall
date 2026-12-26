@@ -19,8 +19,9 @@ jobs:
 
       - name: Clone ImmortalWrt and Netcore N30 Pro patch
         run: |
-          git clone -b openwrt-24.10 --single-branch https://github.com/immortalwrt/immortalwrt.git immortalwrt
-          git clone https://github.com/liuyi-htu/Netcore-N30-Pro-patch-for-OpenWrt.git patch-repo
+          GH="https://github.com"
+          git clone -b openwrt-24.10 --single-branch "$GH/immortalwrt/immortalwrt.git" immortalwrt
+          git clone "$GH/liuyi-htu/Netcore-N30-Pro-patch-for-OpenWrt.git" patch-repo
 
       - name: Apply N30 Pro DTS & Hardware Patch
         working-directory: immortalwrt
@@ -80,9 +81,12 @@ jobs:
         working-directory: immortalwrt
         run: make download -j$(nproc)
 
-      - name: Verify kernel and DTS build first
+      - name: Build toolchain and verify kernel/DTS first
         working-directory: immortalwrt
-        run: make target/linux/compile -j$(nproc) V=s
+        run: |
+          make tools/install -j$(nproc) || make tools/install -j1 V=s
+          make toolchain/install -j$(nproc) || make toolchain/install -j1 V=s
+          make target/linux/compile -j$(nproc) V=s
 
       - name: Compile firmware
         working-directory: immortalwrt
