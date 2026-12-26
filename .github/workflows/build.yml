@@ -19,8 +19,8 @@ jobs:
 
       - name: Clone ImmortalWrt and Netcore N30 Pro patch
         run: |
-          git clone -b openwrt-24.10 --single-branch https://github.com immortalwrt
-          git clone https://github.com patch-repo
+          git clone -b openwrt-24.10 --single-branch https://github.com/immortalwrt/immortalwrt.git immortalwrt
+          git clone https://github.com/liuyi-htu/Netcore-N30-Pro-patch-for-OpenWrt.git patch-repo
 
       - name: Apply N30 Pro DTS & Hardware Patch
         working-directory: immortalwrt
