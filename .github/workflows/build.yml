@@ -28,8 +28,10 @@ jobs:
         run: |
           bash ../patch-repo/scripts/apply-netcore-n30pro.sh ../patch-repo
           DTS_FILE=$(find target/linux/mediatek -name "mt7981b-netcore-n30-pro.dts" | head -n 1)
-          echo "Found DTS at: $DTS_FILE"
-          sed -i 's|#include "mt7981b.dtsi"|#include "mediatek/mt7981b.dtsi"|g' "$DTS_FILE"
+          REF_DTS=$(find target/linux/mediatek -name "mt7981b-*.dts" ! -name "*netcore*" | head -n 1)
+          REAL_INC=$(grep -m 1 '#include.*mt7981.*\.dtsi"' "$REF_DTS")
+          echo "Reference DTS: $REF_DTS -> Using include: $REAL_INC"
+          sed -i "s|#include \"mt7981b.dtsi\"|$REAL_INC|g" "$DTS_FILE"
           head -n 15 "$DTS_FILE"
 
       - name: Update and install feeds
@@ -81,12 +83,13 @@ jobs:
         working-directory: immortalwrt
         run: make download -j$(nproc)
 
-      - name: Build toolchain and verify kernel/DTS first
+      - name: Build toolchain and verify kernel/DTB image first
         working-directory: immortalwrt
         run: |
           make tools/install -j$(nproc) || make tools/install -j1 V=s
           make toolchain/install -j$(nproc) || make toolchain/install -j1 V=s
           make target/linux/compile -j$(nproc) V=s
+          make target/linux/install -j$(nproc) V=s
 
       - name: Compile firmware
         working-directory: immortalwrt
